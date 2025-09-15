@@ -1,19 +1,706 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <title>STEED</title>
 </head>
+
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+
+    :root {
+        --primary-color: #f0a13a;
+        --background-color: #0d0d0d;
+        --header-background-color: #080808;
+        --text-light: #767268;
+        --white: #ffffff;
+        --max-width: 1200px;
+        --header-font: "Roboto Condensed", sans-serif;
+    }
+
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    img {
+        display: flex;
+        width: 100%;
+    }
+
+    a {
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    ul {
+        list-style: none;
+    }
+
+    html,
+    body {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: "Roboto", sans-serif;
+        background-color: var(--background-color);
+    }
+
+    header {
+        background-color: var(--header-background-color);
+    }
+
+    nav {
+        position: fixed;
+        isolation: isolate;
+        width: 100%;
+        z-index: 9;
+    }
+
+    .nav__header {
+        padding: 1rem;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: var(--primary-color);
+    }
+
+    .nav__logo a {
+        font-size: 1.5rem;
+        font-weight: 600;
+        font-family: var(--header-font);
+        color: var(--white);
+        line-height: 1.5rem;
+    }
+
+    .nav__menu__btn {
+        font-size: 1.5rem;
+        color: var(--white);
+        cursor: pointer;
+    }
+
+    .nav__links {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem;
+        background-color: var(--primary-color);
+        transition: transform 0.5s;
+        z-index: -1;
+    }
+
+    .nav__links.open {
+        transform: translateY(100%);
+    }
+
+    .nav__links a {
+        font-size: 1rem;
+        color: var(--white);
+        white-space: nowrap;
+    }
+
+    .nav__links a:hover {
+        color: var(--background-color);
+    }
+
+    .nav__btns {
+        display: none;
+    }
+
+    .section__container {
+        max-width: var(--max-width);
+        margin: auto;
+        padding: 5rem 1rem;
+    }
+
+    .section__header {
+        font-size: 2rem;
+        font-weight: 600;
+        font-family: var(--header-font);
+        line-height: 2.75rem;
+        color: var(--white);
+    }
+
+    .section__description {
+        font-size: 1rem;
+        color: var(--text-light);
+        line-height: 1.75rem;
+    }
+
+    .header__container {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding-bottom: 0;
+    }
+
+    .header__container::before {
+        position: absolute;
+        content: "KING";
+        top: 0;
+        right: 0;
+        color: var(--white);
+        font-size: 25rem;
+        font-weight: 600;
+        font-family: var(--header-font);
+        line-height: 25rem;
+        background-image: linear-gradient(to top,
+                var(--header-background-color),
+                var(--white));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        opacity: 0.1;
+        z-index: -1;
+    }
+
+    .header__container::after {
+        position: absolute;
+        content: "";
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 25%;
+        background-image: linear-gradient(to top,
+                var(--header-background-color) 25%,
+                #ffffff00);
+        z-index: 1;
+    }
+
+    .header__container h1 {
+        max-width: 475px;
+        margin-bottom: 1rem;
+        font-size: 3rem;
+        font-weight: 700;
+        font-family: var(--header-font);
+        line-height: 3.75rem;
+        color: var(--white);
+    }
+
+    .header__container .section__description {
+        max-width: 300px;
+        margin-bottom: 1rem;
+    }
+
+    .header__container a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1rem;
+        color: var(--primary-color);
+    }
+
+    .header__container a span {
+        color: var(--white);
+    }
+
+ 
+
+
+
+    /* about  */
+    .about {
+        overflow: hidden;
+    }
+
+    .about__container {
+        display: grid;
+        gap: 2rem;
+    }
+
+    .about__image {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .about__image::before {
+        position: absolute;
+        content: "ABOUT US";
+        top: 0;
+        right: 0;
+        color: var(--white);
+        font-size: 15rem;
+        font-weight: 600;
+        font-family: var(--header-font);
+        white-space: nowrap;
+        line-height: 15rem;
+        background-image: linear-gradient(to bottom,
+                var(--background-color),
+                var(--white));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        opacity: 0.1;
+        z-index: -1;
+    }
+
+    .about__image::after {
+        position: absolute;
+        content: "";
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 50%;
+        background-image: linear-gradient(to top, var(--background-color), #ffffff00);
+        z-index: 1;
+    }
+
+    .about__image img {
+        max-width: 525px;
+        margin-inline: auto;
+    }
+
+    .about__content .section__header {
+        margin-bottom: 1rem;
+    }
+
+    .about__content .section__description {
+        margin-bottom: 1rem;
+    }
+
+    .about__stats {
+        max-width: 350px;
+        margin-top: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .about__stats h4 {
+        margin-bottom: 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+        font-family: var(--header-font);
+        color: var(--primary-color);
+    }
+
+    .about__stats p {
+        font-size: 1rem;
+        font-family: var(--header-font);
+        color: var(--text-light);
+    }
+
+
+ 
+
+
+  
+
+    /* footer  */
+
+    .footer__container {
+        display: grid;
+        gap: 4rem 2rem;
+    }
+
+    .footer__col h4 {
+        margin-bottom: 2rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        font-family: var(--header-font);
+        color: var(--white);
+    }
+
+    .footer__links {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .footer__links a {
+        font-size: 1rem;
+        color: var(--text-light);
+    }
+
+    .footer__links a:hover {
+        color: var(--white);
+    }
+
+    .footer__bar {
+        padding-block: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-direction: column-reverse;
+        gap: 1rem;
+        border-top: 1px solid var(--text-light);
+    }
+
+    .footer__bar p {
+        font-size: 1rem;
+        color: var(--text-light);
+        text-align: center;
+    }
+
+    .footer__socials {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .footer__socials a {
+        font-size: 1.2rem;
+        color: var(--text-light);
+    }
+
+    .footer__socials a:hover {
+        color: var(--white);
+    }
+
+
+    @media (width > 540px) {
+        .shop__container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .banner__container img {
+            opacity: 1;
+        }
+
+        .footer__container {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+
+    @media (width > 768px) {
+        nav {
+            position: static;
+            padding: 2rem 1rem;
+            max-width: var(--max-width);
+            margin-inline: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav__header {
+            flex: 1;
+            padding: 0;
+            background-color: transparent;
+        }
+
+        .nav__logo a {
+            color: var(--primary-color);
+        }
+
+        .nav__menu__btn {
+            display: none;
+        }
+
+        .nav__links {
+            position: static;
+            width: fit-content;
+            padding: 0;
+            flex-direction: row;
+            background-color: transparent;
+            transform: none !important;
+        }
+
+        .nav__links a {
+            color: var(--text-light);
+        }
+
+        .nav__links a:hover {
+            color: var(--white);
+        }
+
+        .nav__btns {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+
+        .nav__btns .btn {
+            padding: 4px 10px;
+            outline: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            background-color: transparent;
+            border-radius: 100%;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav__btns .btn:hover {
+            color: var(--primary-color);
+        }
+
+        .header__container {
+            padding-top: 2rem;
+        }
+
+        .header__container::after {
+            height: 50%;
+        }
+
+        .shop__container {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .about__container {
+            grid-template-columns: repeat(2, 1fr);
+            align-items: center;
+        }
+
+
+
+        
+        .footer__container {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .footer__col:nth-child(1) {
+            max-width: 350px;
+            grid-column: 1/3;
+        }
+
+        .footer__bar {
+            flex-direction: row;
+        }
+
+
+    }
+
+    @media (width > 1024px) {
+        .nav__links {
+            gap: 3rem;
+        }
+
+        .shop__container {
+            gap: 1.5rem;
+        }
+
+        .shop__card {
+            padding: 2rem;
+        }
+    }
+</style>
+
 <body>
+    <header>
+        <nav>
+            <div class="nav__header">
+                <div class="nav__logo">
+                    <a href="#">STEED</a>
+                </div>
+                <div class="nav__menu__btn" id="menu-btn">
+                    <i class="ri-menu-line"></i>
+                </div>
+            </div>
+              <ul class="nav__links" id="nav-links">
+                <li><a href="/">HOME</a></li>
+                <li><a href="/about">ABOUT US</a></li>
+                <li><a href="/halmet">HALMET</a></li>
+                <li><a href="/blog">BLOG</a></li>
+                <li><a href="/contact">CONTACT</a></li>
+            </ul>
+            <div class="nav__btns">
+                <button class="btn"><i class="ri-search-line"></i></button>
+                <button class="btn"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+        </nav>
+
+        <div class="section__container header__container">
+            <h1>CONTINUES U2T STROM LEDAL FIGHTER</h1>
+            <p class="section__description">
+                Engineered for speed, precision, and endurance, this machine is built
+                to dominate the roads.
+            </p>
+            <div class="header__link">
+                <a href="#">
+                    <span><i class="ri-arrow-right-long-line"></i></span>
+                    Learn More
+                </a>
+            </div>
+            <img src="./image/header.png" alt="">
+        </div>
+    </header>
+
+
+
+    <section class="about" id="about">
+        <div class="section__container about__container">
+            <div class="about__image">
+                <img src="./image/about.png" alt="about" />
+            </div>
+            <div class="about__content">
+                <h2 class="section__header">
+                    Experience the Ultimate Fusion of Power and Precision with STEED
+                </h2>
+                <p class="section__description">
+                    STEED isn't just a motorbike; it's an embodiment of speed,
+                    innovation, and superior engineering.
+                </p>
+                <p class="section__description">
+                    Designed for riders who demand adrenaline-fueled performance and
+                    cutting-edge technology, STEED delivers an unmatched riding
+                    experience with its aerodynamic design, powerful engine, and
+                    advanced features. Whether you're conquering the open roads or
+                    navigating city streets, STEED ensures every ride is a thrilling
+                    adventure.
+                </p>
+                <div class="about__stats">
+                    <div>
+                        <h4>632</h4>
+                        <p>STAFF</p>
+                    </div>
+                    <div>
+                        <h4>957</h4>
+                        <p>MOTOR</p>
+                    </div>
+                    <div>
+                        <h4>75</h4>
+                        <p>DEALER</p>
+                    </div>
+                    <div>
+                        <h4>3.5M</h4>
+                        <p>PROFIT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
    
-    <nav>
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/contact">Contact</a></li>
-            <li><a href="/fetures">Feture</a></li>
-        </ul>
-    </nav>
+
+   
+
+
+
+    <!-- footer  -->
+
+    <footer>
+        <div class="section__container footer__container">
+            <div class="footer__col">
+                <h4>ABOUT</h4>
+                <p class="section__description">
+                    Experience the unstoppable power of cutting-edge design and
+                    high-performance engineering. Ride with confidence and unleash the
+                    thrill of adventure like never before!
+                </p>
+            </div>
+            <div class="footer__col">
+                <h4>SERVICES</h4>
+                <ul class="footer__links">
+                    <li><a href="#">Engine Clearing</a></li>
+                    <li><a href="#">Full Services</a></li>
+                    <li><a href="#">Test Ride Booking</a></li>
+                    <li><a href="#">Financing Options</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>OFFICE</h4>
+                <ul class="footer__links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Dealer Locator</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>MODEL</h4>
+                <ul class="footer__links">
+                    <li><a href="#">STEED X1</a></li>
+                    <li><a href="#">STEED Raptor</a></li>
+                    <li><a href="#">STEED TurboMax</a></li>
+                    <li><a href="#">STEED Cruiser</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="section__container footer__bar">
+            <p>Copyright © 2025 Arshil . All rights reserved.</p>
+            <ul class="footer__socials">
+                <li>
+                    <a href="#"><i class="ri-facebook-fill"></i></a>
+                </li>
+                <li>
+                    <a href="#"><i class="ri-twitter-fill"></i></a>
+                </li>
+                <li>
+                    <a href="#"><i class="ri-instagram-line"></i></a>
+                </li>
+                <li>
+                    <a href="#"><i class="ri-linkedin-fill"></i></a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        const menuBtn = document.getElementById("menu-btn");
+        const navLinks = document.getElementById("nav-links");
+        const menuBtnIcon = menuBtn.querySelector("i");
+
+        menuBtn.addEventListener("click", (e) => {
+            navLinks.classList.toggle("open");
+
+            const isOpen = navLinks.classList.contains("open");
+            menuBtnIcon.setAttribute("class", isOpen ? "ri-close-line" : "ri-menu-line");
+        });
+
+        navLinks.addEventListener("click", (e) => {
+            navLinks.classList.remove("open");
+            menuBtnIcon.setAttribute("class", "ri-menu-line");
+        });
+
+        const scrollRevealOption = {
+            distance: "50px",
+            origin: "bottom",
+            duration: 1000,
+        };
+
+        ScrollReveal().reveal(".header__container h1", {
+            ...scrollRevealOption,
+        });
+        ScrollReveal().reveal(".header__container .section__description", {
+            ...scrollRevealOption,
+            delay: 500,
+        });
+        ScrollReveal().reveal(".header__link", {
+            ...scrollRevealOption,
+            delay: 1000,
+        });
+
+        ScrollReveal().reveal(".shop__card", {
+            ...scrollRevealOption,
+            interval: 500,
+        });
+
+        ScrollReveal().reveal(".about__content .section__header", {
+            ...scrollRevealOption,
+        });
+        ScrollReveal().reveal(".about__content .section__description", {
+            ...scrollRevealOption,
+            delay: 500,
+            interval: 500,
+        });
+        ScrollReveal().reveal(".about__stats", {
+            ...scrollRevealOption,
+            delay: 1500,
+        });
+
+      
+    </script>
 </body>
+
 </html>
